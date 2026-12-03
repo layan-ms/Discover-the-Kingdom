@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Beaches | Discover the Kingdom</title>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
+</head>
+
+<body class="teal" onload="showLastModified(); loadPlaces()">
+
+    <header>
+        <h1>Discover the Kingdom</h1>
+        <p>Two coasts, clear water and coral reefs</p>
+    </header>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="historic.html">Historic Places</a>
+        <a href="shopping.html">Shopping</a>
+        <a href="nature.html">Nature</a>
+        <a href="cities.html">Cool Cities</a>
+        <a href="beaches.html">Beaches</a>
+        <a href="camping.html">Camping</a>
+        <a href="deserts.html">Deserts</a>
+        <a href="trip.php">Trip Planner</a>
+    </nav>
+
+    <main>
+        <h2>Beaches</h2>
+        <img class="floatright" src="images/cat-beaches.jpg" alt="Beaches">
+        <p>Saudi Arabia has a long coast on the Red Sea in the west and on the Arabian Gulf in the east. The Red Sea is famous for clear water, coral reefs and colourful fish, so it is perfect for diving and snorkelling.</p>
+
+        <h3>Things to do:</h3>
+        <ul>
+            <li>Go snorkelling or diving to see the coral</li>
+            <li>Watch the sunset from the Corniche</li>
+            <li>Take a boat trip to a quiet island</li>
+            <li>Relax on a family beach</li>
+        </ul>
+
+        <p><strong>Ocean life:</strong> Look carefully in the shallow water. Rays, turtles and colourful fish live along the coast.</p>
+
+        <h2 class="clear">Places to Visit</h2>
+
+        <div class="place">
+            <div class="photo-box">
+                <img id="photo1" src="images/places/jeddah-corniche-1.jpg" alt="Jeddah Corniche">
+                <button type="button" class="arrow left" onclick="changePhoto(1, 'jeddah-corniche', 4, -1)">&lt;</button>
+                <button type="button" class="arrow right" onclick="changePhoto(1, 'jeddah-corniche', 4, 1)">&gt;</button>
+                <span class="count" id="count1">1 / 4</span>
+            </div>
+            <h3>Jeddah Corniche</h3>
+            <p class="region">Red Sea</p>
+            <button type="button" onclick="toggleDetails('details1', this)">Show details</button>
+            <button type="button" onclick="savePlace('Jeddah Corniche')">Save</button>
+            <p class="details" id="details1">Walk along the waterfront and see the King Fahd Fountain. The King Fahd Fountain is about 312 metres tall, the tallest fountain in the world.</p>
+        </div>
+
+        <div class="place">
+            <div class="photo-box">
+                <img id="photo2" src="images/places/umluj-1.jpg" alt="Umluj">
+                <button type="button" class="arrow left" onclick="changePhoto(2, 'umluj', 4, -1)">&lt;</button>
+                <button type="button" class="arrow right" onclick="changePhoto(2, 'umluj', 4, 1)">&gt;</button>
+                <span class="count" id="count2">1 / 4</span>
+            </div>
+            <h3>Umluj</h3>
+            <p class="region">Red Sea</p>
+            <button type="button" onclick="toggleDetails('details2', this)">Show details</button>
+            <button type="button" onclick="savePlace('Umluj')">Save</button>
+            <p class="details" id="details2">Island trips and clear water, often called the Maldives of Saudi Arabia. It has many small islands and coral reefs close to the coast.</p>
+        </div>
+
+        <div class="place">
+            <div class="photo-box">
+                <img id="photo3" src="images/places/farasan-islands-1.jpg" alt="Farasan Islands">
+                <button type="button" class="arrow left" onclick="changePhoto(3, 'farasan-islands', 3, -1)">&lt;</button>
+                <button type="button" class="arrow right" onclick="changePhoto(3, 'farasan-islands', 3, 1)">&gt;</button>
+                <span class="count" id="count3">1 / 3</span>
+            </div>
+            <h3>Farasan Islands</h3>
+            <p class="region">Red Sea</p>
+            <button type="button" onclick="toggleDetails('details3', this)">Show details</button>
+            <button type="button" onclick="savePlace('Farasan Islands')">Save</button>
+            <p class="details" id="details3">Coral reefs, boat trips and island nature. They are a protected area, and the main island can be reached by boat from Jazan.</p>
+        </div>
+
+        <div class="place">
+            <div class="photo-box">
+                <img id="photo4" src="images/places/yanbu-1.jpg" alt="Yanbu">
+                <button type="button" class="arrow left" onclick="changePhoto(4, 'yanbu', 6, -1)">&lt;</button>
+                <button type="button" class="arrow right" onclick="changePhoto(4, 'yanbu', 6, 1)">&gt;</button>
+                <span class="count" id="count4">1 / 6</span>
+            </div>
+            <h3>Yanbu</h3>
+            <p class="region">Red Sea</p>
+            <button type="button" onclick="toggleDetails('details4', this)">Show details</button>
+            <button type="button" onclick="savePlace('Yanbu')">Save</button>
+            <p class="details" id="details4">Diving and snorkelling over coral reefs. The coral reefs here are a popular place for diving.</p>
+        </div>
+
+        <div class="place">
+            <div class="photo-box">
+                <img id="photo5" src="images/places/half-moon-bay-1.jpg" alt="Half Moon Bay">
+                <button type="button" class="arrow left" onclick="changePhoto(5, 'half-moon-bay', 3, -1)">&lt;</button>
+                <button type="button" class="arrow right" onclick="changePhoto(5, 'half-moon-bay', 3, 1)">&gt;</button>
+                <span class="count" id="count5">1 / 3</span>
+            </div>
+            <h3>Half Moon Bay</h3>
+            <p class="region">Arabian Gulf</p>
+            <button type="button" onclick="toggleDetails('details5', this)">Show details</button>
+            <button type="button" onclick="savePlace('Half Moon Bay')">Save</button>
+            <p class="details" id="details5">A calm, shallow family beach near Al-Khobar. The shallow water is good for young children.</p>
+        </div>
+
+        <h2>My Trip List</h2>
+        <div id="trip-box">
+            <strong id="trip-count">Saved places: 0</strong>
+            <ul id="trip-list">
+                <li>Nothing saved yet.</li>
+            </ul>
+            <button type="button" onclick="clearPlaces()">Clear list</button>
+        </div>
+
+        <h2>Our Team</h2>
+        <ul>
+            <li>Safaa Ahmed Sobh &#124; 446000075 &mdash; Team Lead, Main Page, Historic, Camping areas,  &amp; Nature</li>
+            <li>Sama Abdulfattah Alamer  &#124; 446000690 &mdash; Main Page, &amp; Shopping</li>
+            <li>Layan Mohammed Aljehani &#124; 446012612 &mdash; Main Page, &amp; Cool Cities</li>
+            <li>Layan Mohammed Alshahrani &#124; 446006741 &mdash; Main Page, Beach Cities, &amp; Deserts</li>
+        </ul>
+    </main>
+
+    <footer>
+        Copyright &copy; 2026 Discover the Kingdom - Course Project
+        <div id="modified"></div>
+    </footer>
+
+</body>
+
+</html>

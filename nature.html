@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Nature | Discover the Kingdom</title>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
+</head>
+
+<body class="teal" onload="showLastModified(); loadPlaces()">
+
+    <header>
+        <h1>Discover the Kingdom</h1>
+        <p>Mountains, canyons and green valleys</p>
+    </header>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="historic.html">Historic Places</a>
+        <a href="shopping.html">Shopping</a>
+        <a href="nature.html">Nature</a>
+        <a href="cities.html">Cool Cities</a>
+        <a href="beaches.html">Beaches</a>
+        <a href="camping.html">Camping</a>
+        <a href="deserts.html">Deserts</a>
+        <a href="trip.php">Trip Planner</a>
+    </nav>
+
+    <main>
+        <h2>Nature</h2>
+        <img class="floatright" src="images/cat-nature.jpg" alt="Nature">
+        <p>Saudi Arabia is much more than sand. The Kingdom has high green mountains, deep canyons, big cliffs and rock formations that look like they came from another planet.</p>
+
+        <h3>Things to do:</h3>
+        <ul>
+            <li>Hike along the cliff edge and watch the sunset</li>
+            <li>Take photos of the rock formations in AlUla</li>
+            <li>Explore a wadi (valley) in the morning</li>
+            <li>Visit the mountains of Asir and see the clouds from above</li>
+        </ul>
+
+        <p><strong>Stay safe:</strong> Wadis can flood quickly after rain, so always check the weather.</p>
+
+        <h2 class="clear">Places to Visit</h2>
+
+        <div class="place">
+            <div class="photo-box">
+                <img id="photo1" src="images/places/jabal-soudah-1.jpg" alt="Jabal Soudah">
+                <button type="button" class="arrow left" onclick="changePhoto(1, 'jabal-soudah', 5, -1)">&lt;</button>
+                <button type="button" class="arrow right" onclick="changePhoto(1, 'jabal-soudah', 5, 1)">&gt;</button>
+                <span class="count" id="count1">1 / 5</span>
+            </div>
+            <h3>Jabal Soudah</h3>
+            <p class="region">Asir</p>
+            <button type="button" onclick="toggleDetails('details1', this)">Show details</button>
+            <button type="button" onclick="savePlace('Jabal Soudah')">Save</button>
+            <p class="details" id="details1">One of the highest areas in the Kingdom, cool and often covered in clouds. At around 3,000 metres it is the highest point in Saudi Arabia.</p>
+        </div>
+
+        <div class="place">
+            <div class="photo-box">
+                <img id="photo2" src="images/places/edge-of-the-world-1.jpg" alt="Edge of the World">
+                <button type="button" class="arrow left" onclick="changePhoto(2, 'edge-of-the-world', 3, -1)">&lt;</button>
+                <button type="button" class="arrow right" onclick="changePhoto(2, 'edge-of-the-world', 3, 1)">&gt;</button>
+                <span class="count" id="count2">1 / 3</span>
+            </div>
+            <h3>Edge of the World</h3>
+            <p class="region">Riyadh region</p>
+            <button type="button" onclick="toggleDetails('details2', this)">Show details</button>
+            <button type="button" onclick="savePlace('Edge of the World')">Save</button>
+            <p class="details" id="details2">Huge cliffs that drop down to a flat plain, famous for sunsets. It is on the Tuwaiq escarpment, about 100 km from Riyadh, and the cliffs are around 300 metres high.</p>
+        </div>
+
+        <div class="place">
+            <div class="photo-box">
+                <img id="photo3" src="images/places/wadi-lajab-1.jpg" alt="Wadi Lajab">
+                <button type="button" class="arrow left" onclick="changePhoto(3, 'wadi-lajab', 5, -1)">&lt;</button>
+                <button type="button" class="arrow right" onclick="changePhoto(3, 'wadi-lajab', 5, 1)">&gt;</button>
+                <span class="count" id="count3">1 / 5</span>
+            </div>
+            <h3>Wadi Lajab</h3>
+            <p class="region">Jazan</p>
+            <button type="button" onclick="toggleDetails('details3', this)">Show details</button>
+            <button type="button" onclick="savePlace('Wadi Lajab')">Save</button>
+            <p class="details" id="details3">A narrow canyon with water between tall rock walls. The canyon is very narrow, so wear shoes that can get wet.</p>
+        </div>
+
+        <div class="place">
+            <div class="photo-box">
+                <img id="photo4" src="images/places/elephant-rock-1.jpg" alt="Elephant Rock">
+                <button type="button" class="arrow left" onclick="changePhoto(4, 'elephant-rock', 2, -1)">&lt;</button>
+                <button type="button" class="arrow right" onclick="changePhoto(4, 'elephant-rock', 2, 1)">&gt;</button>
+                <span class="count" id="count4">1 / 2</span>
+            </div>
+            <h3>Elephant Rock</h3>
+            <p class="region">AlUla</p>
+            <button type="button" onclick="toggleDetails('details4', this)">Show details</button>
+            <button type="button" onclick="savePlace('Elephant Rock')">Save</button>
+            <p class="details" id="details4">A sandstone rock shaped like an elephant. It is about 52 metres tall and looks best at sunset.</p>
+        </div>
+
+        <div class="place">
+            <div class="photo-box">
+                <img id="photo5" src="images/places/wadi-disah-1.jpg" alt="Wadi Disah">
+                <button type="button" class="arrow left" onclick="changePhoto(5, 'wadi-disah', 4, -1)">&lt;</button>
+                <button type="button" class="arrow right" onclick="changePhoto(5, 'wadi-disah', 4, 1)">&gt;</button>
+                <span class="count" id="count5">1 / 4</span>
+            </div>
+            <h3>Wadi Disah</h3>
+            <p class="region">Tabuk</p>
+            <button type="button" onclick="toggleDetails('details5', this)">Show details</button>
+            <button type="button" onclick="savePlace('Wadi Disah')">Save</button>
+            <p class="details" id="details5">A green canyon between red sandstone walls. Its walls are tall sandstone cliffs, with a stream and green plants on the valley floor.</p>
+        </div>
+
+        <h2>My Trip List</h2>
+        <div id="trip-box">
+            <strong id="trip-count">Saved places: 0</strong>
+            <ul id="trip-list">
+                <li>Nothing saved yet.</li>
+            </ul>
+            <button type="button" onclick="clearPlaces()">Clear list</button>
+        </div>
+
+        <h2>Our Team</h2>
+        <ul>
+            <li>Safaa Ahmed Sobh &#124; 446000075 &mdash; Team Lead, Main Page, Historic, Camping areas,  &amp; Nature</li>
+            <li>Sama Abdulfattah Alamer  &#124; 446000690 &mdash; Main Page, &amp; Shopping</li>
+            <li>Layan Mohammed Aljehani &#124; 446012612 &mdash; Main Page, &amp; Cool Cities</li>
+            <li>Layan Mohammed Alshahrani &#124; 446006741 &mdash; Main Page, Beach Cities, &amp; Deserts</li>
+        </ul>
+    </main>
+
+    <footer>
+        Copyright &copy; 2026 Discover the Kingdom - Course Project
+        <div id="modified"></div>
+    </footer>
+
+</body>
+
+</html>

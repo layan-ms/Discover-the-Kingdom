@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Shopping | Discover the Kingdom</title>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
+</head>
+
+<body class="brown" onload="showLastModified(); loadPlaces()">
+
+    <header>
+        <h1>Discover the Kingdom</h1>
+        <p>From old souqs to modern malls</p>
+    </header>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="historic.html">Historic Places</a>
+        <a href="shopping.html">Shopping</a>
+        <a href="nature.html">Nature</a>
+        <a href="cities.html">Cool Cities</a>
+        <a href="beaches.html">Beaches</a>
+        <a href="camping.html">Camping</a>
+        <a href="deserts.html">Deserts</a>
+        <a href="trip.php">Trip Planner</a>
+    </nav>
+
+    <main>
+        <h2>Shopping</h2>
+        <img class="floatright" src="images/cat-shopping.jpg" alt="Shopping">
+        <p>Shopping here is a mix of old and new. You can bargain in a traditional souq in the morning and relax in a modern mall in the evening. Local markets are the best place to find gifts.</p>
+
+        <h3>Souvenir wish list (tick what you want to buy):</h3>
+        <form action="" method="post" onsubmit="return false">
+            <input type="checkbox" name="souvenir" id="souvenir0">
+            <label for="souvenir0">Dates and Arabic coffee with a dallah pot</label><br>
+            <input type="checkbox" name="souvenir" id="souvenir1">
+            <label for="souvenir1">Oud and bakhoor (incense)</label><br>
+            <input type="checkbox" name="souvenir" id="souvenir2">
+            <label for="souvenir2">Sadu, the colourful hand-woven textile</label><br>
+            <input type="checkbox" name="souvenir" id="souvenir3">
+            <label for="souvenir3">Honey from the Asir mountains</label><br>
+            <br><button type="button" onclick="countChecked('souvenir', 'souvenir-result')">Count my wish list</button>
+            <p class="message" id="souvenir-result"></p>
+        </form>
+
+        <p><strong>Tip:</strong> Many souqs are quiet in the early afternoon and busy after sunset.</p>
+
+        <h2 class="clear">Places to Visit</h2>
+
+        <div class="place">
+            <div class="photo-box">
+                <img id="photo1" src="images/places/souq-al-zal-1.jpg" alt="Souq Al-Zal">
+            </div>
+            <h3>Souq Al-Zal</h3>
+            <p class="region">Riyadh</p>
+            <button type="button" onclick="toggleDetails('details1', this)">Show details</button>
+            <button type="button" onclick="savePlace('Souq Al-Zal')">Save</button>
+            <p class="details" id="details1">An old market with antiques, carpets and traditional clothes. It is one of the oldest markets in Riyadh.</p>
+        </div>
+
+        <div class="place">
+            <div class="photo-box">
+                <img id="photo2" src="images/places/al-balad-markets-1.jpg" alt="Al-Balad markets">
+                <button type="button" class="arrow left" onclick="changePhoto(2, 'al-balad-markets', 4, -1)">&lt;</button>
+                <button type="button" class="arrow right" onclick="changePhoto(2, 'al-balad-markets', 4, 1)">&gt;</button>
+                <span class="count" id="count2">1 / 4</span>
+            </div>
+            <h3>Al-Balad markets</h3>
+            <p class="region">Jeddah</p>
+            <button type="button" onclick="toggleDetails('details2', this)">Show details</button>
+            <button type="button" onclick="savePlace('Al-Balad markets')">Save</button>
+            <p class="details" id="details2">Spices, perfumes and textiles in the historic lanes. Shops here sit between old coral-stone houses.</p>
+        </div>
+
+        <div class="place">
+            <div class="photo-box">
+                <img id="photo3" src="images/places/qaisariyah-souq-1.jpg" alt="Qaisariyah Souq">
+                <button type="button" class="arrow left" onclick="changePhoto(3, 'qaisariyah-souq', 3, -1)">&lt;</button>
+                <button type="button" class="arrow right" onclick="changePhoto(3, 'qaisariyah-souq', 3, 1)">&gt;</button>
+                <span class="count" id="count3">1 / 3</span>
+            </div>
+            <h3>Qaisariyah Souq</h3>
+            <p class="region">Al-Ahsa</p>
+            <button type="button" onclick="toggleDetails('details3', this)">Show details</button>
+            <button type="button" onclick="savePlace('Qaisariyah Souq')">Save</button>
+            <p class="details" id="details3">A traditional covered market with crafts and traditional clothing. It is a good place to find local crafts as gifts.</p>
+        </div>
+
+        <div class="place">
+            <div class="photo-box">
+                <img id="photo4" src="images/places/kingdom-centre-mall-1.jpg" alt="Kingdom Centre Mall">
+                <button type="button" class="arrow left" onclick="changePhoto(4, 'kingdom-centre-mall', 3, -1)">&lt;</button>
+                <button type="button" class="arrow right" onclick="changePhoto(4, 'kingdom-centre-mall', 3, 1)">&gt;</button>
+                <span class="count" id="count4">1 / 3</span>
+            </div>
+            <h3>Kingdom Centre Mall</h3>
+            <p class="region">Riyadh</p>
+            <button type="button" onclick="toggleDetails('details4', this)">Show details</button>
+            <button type="button" onclick="savePlace('Kingdom Centre Mall')">Save</button>
+            <p class="details" id="details4">A modern mall inside the famous tower, with a sky bridge above. The sky bridge at the top gives a view over Riyadh.</p>
+        </div>
+
+        <div class="place">
+            <div class="photo-box">
+                <img id="photo5" src="images/places/red-sea-mall-1.jpg" alt="Red Sea Mall">
+            </div>
+            <h3>Red Sea Mall</h3>
+            <p class="region">Jeddah</p>
+            <button type="button" onclick="toggleDetails('details5', this)">Show details</button>
+            <button type="button" onclick="savePlace('Red Sea Mall')">Save</button>
+            <p class="details" id="details5">A large modern mall close to the sea. It has shops, restaurants and places for families to sit.</p>
+        </div>
+
+        <h2>My Trip List</h2>
+        <div id="trip-box">
+            <strong id="trip-count">Saved places: 0</strong>
+            <ul id="trip-list">
+                <li>Nothing saved yet.</li>
+            </ul>
+            <button type="button" onclick="clearPlaces()">Clear list</button>
+        </div>
+
+        <h2>Our Team</h2>
+        <ul>
+            <li>Safaa Ahmed Sobh &#124; 446000075 &mdash; Team Lead, Main Page, Historic, Camping areas,  &amp; Nature</li>
+            <li>Sama Abdulfattah Alamer  &#124; 446000690 &mdash; Main Page, &amp; Shopping</li>
+            <li>Layan Mohammed Aljehani &#124; 446012612 &mdash; Main Page, &amp; Cool Cities</li>
+            <li>Layan Mohammed Alshahrani &#124; 446006741 &mdash; Main Page, Beach Cities, &amp; Deserts</li>
+        </ul>
+    </main>
+
+    <footer>
+        Copyright &copy; 2026 Discover the Kingdom - Course Project
+        <div id="modified"></div>
+    </footer>
+
+</body>
+
+</html>

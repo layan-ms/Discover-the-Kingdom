@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Camping | Discover the Kingdom</title>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
+</head>
+
+<body class="brown" onload="showLastModified(); loadPlaces()">
+
+    <header>
+        <h1>Discover the Kingdom</h1>
+        <p>Fire, stars and open skies</p>
+    </header>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="historic.html">Historic Places</a>
+        <a href="shopping.html">Shopping</a>
+        <a href="nature.html">Nature</a>
+        <a href="cities.html">Cool Cities</a>
+        <a href="beaches.html">Beaches</a>
+        <a href="camping.html">Camping</a>
+        <a href="deserts.html">Deserts</a>
+        <a href="trip.php">Trip Planner</a>
+    </nav>
+
+    <main>
+        <h2>Camping</h2>
+        <img class="floatright" src="images/cat-camping.jpg" alt="Camping">
+        <p>Camping is a favourite weekend plan in the Kingdom. Families and friends drive out of the city, put up tents, make Arabic coffee on the fire and watch the stars. The best season is winter and spring because the nights are cool.</p>
+
+        <h3>Packing checklist (tick what you packed):</h3>
+        <form action="" method="post" onsubmit="return false">
+            <input type="checkbox" name="packing" id="packing0">
+            <label for="packing0">A tent, warm blankets and a flashlight</label><br>
+            <input type="checkbox" name="packing" id="packing1">
+            <label for="packing1">Plenty of drinking water and food</label><br>
+            <input type="checkbox" name="packing" id="packing2">
+            <label for="packing2">A first-aid kit and a power bank</label><br>
+            <input type="checkbox" name="packing" id="packing3">
+            <label for="packing3">A bag to take all your rubbish back with you</label><br>
+            <br><button type="button" onclick="countChecked('packing', 'packing-result')">Check my bag</button>
+            <p class="message" id="packing-result"></p>
+        </form>
+
+        <p><strong>Camping rules:</strong> Tell someone where you are going, put out your fire completely and leave the place clean.</p>
+
+        <h2 class="clear">Places to Visit</h2>
+
+        <div class="place">
+            <div class="photo-box">
+                <img id="photo1" src="images/places/rawdat-khuraim-1.jpg" alt="Rawdat Khuraim">
+                <button type="button" class="arrow left" onclick="changePhoto(1, 'rawdat-khuraim', 3, -1)">&lt;</button>
+                <button type="button" class="arrow right" onclick="changePhoto(1, 'rawdat-khuraim', 3, 1)">&gt;</button>
+                <span class="count" id="count1">1 / 3</span>
+            </div>
+            <h3>Rawdat Khuraim</h3>
+            <p class="region">Riyadh region</p>
+            <button type="button" onclick="toggleDetails('details1', this)">Show details</button>
+            <button type="button" onclick="savePlace('Rawdat Khuraim')">Save</button>
+            <p class="details" id="details1">Green grassland in spring, a popular weekend spot. The grass is green only after the winter rains.</p>
+        </div>
+
+        <div class="place">
+            <div class="photo-box">
+                <img id="photo2" src="images/places/thumamah-1.jpg" alt="Thumamah">
+                <button type="button" class="arrow left" onclick="changePhoto(2, 'thumamah', 2, -1)">&lt;</button>
+                <button type="button" class="arrow right" onclick="changePhoto(2, 'thumamah', 2, 1)">&gt;</button>
+                <span class="count" id="count2">1 / 2</span>
+            </div>
+            <h3>Thumamah</h3>
+            <p class="region">Riyadh region</p>
+            <button type="button" onclick="toggleDetails('details2', this)">Show details</button>
+            <button type="button" onclick="savePlace('Thumamah')">Save</button>
+            <p class="details" id="details2">Open desert close to the capital, easy to reach. It is a good place to see the stars away from the city lights.</p>
+        </div>
+
+        <div class="place">
+            <div class="photo-box">
+                <img id="photo3" src="images/places/wadi-disah-2-1.jpg" alt="Wadi Disah">
+                <button type="button" class="arrow left" onclick="changePhoto(3, 'wadi-disah-2', 4, -1)">&lt;</button>
+                <button type="button" class="arrow right" onclick="changePhoto(3, 'wadi-disah-2', 4, 1)">&gt;</button>
+                <span class="count" id="count3">1 / 4</span>
+            </div>
+            <h3>Wadi Disah</h3>
+            <p class="region">Tabuk</p>
+            <button type="button" onclick="toggleDetails('details3', this)">Show details</button>
+            <button type="button" onclick="savePlace('Wadi Disah')">Save</button>
+            <p class="details" id="details3">A canyon with high red walls, perfect for a quiet night. Its walls are tall sandstone cliffs, with a stream and green plants on the valley floor.</p>
+        </div>
+
+        <div class="place">
+            <div class="photo-box">
+                <img id="photo4" src="images/places/jabal-soudah-2-1.jpg" alt="Jabal Soudah">
+                <button type="button" class="arrow left" onclick="changePhoto(4, 'jabal-soudah-2', 4, -1)">&lt;</button>
+                <button type="button" class="arrow right" onclick="changePhoto(4, 'jabal-soudah-2', 4, 1)">&gt;</button>
+                <span class="count" id="count4">1 / 4</span>
+            </div>
+            <h3>Jabal Soudah</h3>
+            <p class="region">Asir</p>
+            <button type="button" onclick="toggleDetails('details4', this)">Show details</button>
+            <button type="button" onclick="savePlace('Jabal Soudah')">Save</button>
+            <p class="details" id="details4">Cool mountain air and views above the clouds. At around 3,000 metres it is the highest point in Saudi Arabia.</p>
+        </div>
+
+        <h2>My Trip List</h2>
+        <div id="trip-box">
+            <strong id="trip-count">Saved places: 0</strong>
+            <ul id="trip-list">
+                <li>Nothing saved yet.</li>
+            </ul>
+            <button type="button" onclick="clearPlaces()">Clear list</button>
+        </div>
+
+        <h2>Our Team</h2>
+        <ul>
+            <li>Safaa Ahmed Sobh &#124; 446000075 &mdash; Team Lead, Main Page, Historic, Camping areas,  &amp; Nature</li>
+            <li>Sama Abdulfattah Alamer  &#124; 446000690 &mdash; Main Page, &amp; Shopping</li>
+            <li>Layan Mohammed Aljehani &#124; 446012612 &mdash; Main Page, &amp; Cool Cities</li>
+            <li>Layan Mohammed Alshahrani &#124; 446006741 &mdash; Main Page, Beach Cities, &amp; Deserts</li>
+        </ul>
+    </main>
+
+    <footer>
+        Copyright &copy; 2026 Discover the Kingdom - Course Project
+        <div id="modified"></div>
+    </footer>
+
+</body>
+
+</html>

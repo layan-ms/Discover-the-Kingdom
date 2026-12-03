@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Deserts | Discover the Kingdom</title>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
+</head>
+
+<body class="brown" onload="showLastModified(); loadPlaces()">
+
+    <header>
+        <h1>Discover the Kingdom</h1>
+        <p>Golden dunes as far as you can see</p>
+    </header>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="historic.html">Historic Places</a>
+        <a href="shopping.html">Shopping</a>
+        <a href="nature.html">Nature</a>
+        <a href="cities.html">Cool Cities</a>
+        <a href="beaches.html">Beaches</a>
+        <a href="camping.html">Camping</a>
+        <a href="deserts.html">Deserts</a>
+        <a href="trip.php">Trip Planner</a>
+    </nav>
+
+    <main>
+        <h2>Deserts</h2>
+        <img class="floatright" src="images/cat-deserts.jpg" alt="Deserts">
+        <p>Most of the Kingdom is desert, and each desert looks different. Some have red sand, some have golden dunes that go to the horizon, and others have rocky plains. The desert is quiet and very beautiful at sunrise and sunset.</p>
+
+        <h3>Things to do:</h3>
+        <ul>
+            <li>Try sandboarding or a dune drive with a trained guide</li>
+            <li>Watch the sunrise over the dunes</li>
+            <li>Ride a camel</li>
+            <li>Stay a night in a desert camp and look at the stars</li>
+        </ul>
+
+        <p><strong>Desert safety:</strong> Visit in winter, never go alone, and always take more water than you think you need.</p>
+
+        <h2 class="clear">Places to Visit</h2>
+
+        <div class="place">
+            <div class="photo-box">
+                <img id="photo1" src="images/places/rub-al-khali-empty-quarter-1.jpg" alt="Rub' al Khali (Empty Quarter)">
+                <button type="button" class="arrow left" onclick="changePhoto(1, 'rub-al-khali-empty-quarter', 4, -1)">&lt;</button>
+                <button type="button" class="arrow right" onclick="changePhoto(1, 'rub-al-khali-empty-quarter', 4, 1)">&gt;</button>
+                <span class="count" id="count1">1 / 4</span>
+            </div>
+            <h3>Rub' al Khali (Empty Quarter)</h3>
+            <p class="region">South</p>
+            <button type="button" onclick="toggleDetails('details1', this)">Show details</button>
+            <button type="button" onclick="savePlace('Rub\' al Khali (Empty Quarter)')">Save</button>
+            <p class="details" id="details1">The largest continuous sand desert in the world. It covers about 650,000 square kilometres and reaches into four countries.</p>
+        </div>
+
+        <div class="place">
+            <div class="photo-box">
+                <img id="photo2" src="images/places/red-sands-1.jpg" alt="Red Sands">
+                <button type="button" class="arrow left" onclick="changePhoto(2, 'red-sands', 4, -1)">&lt;</button>
+                <button type="button" class="arrow right" onclick="changePhoto(2, 'red-sands', 4, 1)">&gt;</button>
+                <span class="count" id="count2">1 / 4</span>
+            </div>
+            <h3>Red Sands</h3>
+            <p class="region">Near Riyadh</p>
+            <button type="button" onclick="toggleDetails('details2', this)">Show details</button>
+            <button type="button" onclick="savePlace('Red Sands')">Save</button>
+            <p class="details" id="details2">Easy to reach, popular for dune driving and sandboarding. The sand is red-orange, and it is best to visit in the cooler months.</p>
+        </div>
+
+        <div class="place">
+            <div class="photo-box">
+                <img id="photo3" src="images/places/an-nafud-1.jpg" alt="An-Nafud">
+                <button type="button" class="arrow left" onclick="changePhoto(3, 'an-nafud', 3, -1)">&lt;</button>
+                <button type="button" class="arrow right" onclick="changePhoto(3, 'an-nafud', 3, 1)">&gt;</button>
+                <span class="count" id="count3">1 / 3</span>
+            </div>
+            <h3>An-Nafud</h3>
+            <p class="region">North</p>
+            <button type="button" onclick="toggleDetails('details3', this)">Show details</button>
+            <button type="button" onclick="savePlace('An-Nafud')">Save</button>
+            <p class="details" id="details3">Famous for its red sand and deep, bowl-shaped valleys. Its sand turns very red at sunset.</p>
+        </div>
+
+        <div class="place">
+            <div class="photo-box">
+                <img id="photo4" src="images/places/ad-dahna-1.jpg" alt="Ad-Dahna">
+                <button type="button" class="arrow left" onclick="changePhoto(4, 'ad-dahna', 3, -1)">&lt;</button>
+                <button type="button" class="arrow right" onclick="changePhoto(4, 'ad-dahna', 3, 1)">&gt;</button>
+                <span class="count" id="count4">1 / 3</span>
+            </div>
+            <h3>Ad-Dahna</h3>
+            <p class="region">Central</p>
+            <button type="button" onclick="toggleDetails('details4', this)">Show details</button>
+            <button type="button" onclick="savePlace('Ad-Dahna')">Save</button>
+            <p class="details" id="details4">A long belt of red sand that connects the north and the south. It is a long, narrow strip of sand and it links An-Nafud with the Empty Quarter.</p>
+        </div>
+
+        <h2>My Trip List</h2>
+        <div id="trip-box">
+            <strong id="trip-count">Saved places: 0</strong>
+            <ul id="trip-list">
+                <li>Nothing saved yet.</li>
+            </ul>
+            <button type="button" onclick="clearPlaces()">Clear list</button>
+        </div>
+
+        <h2>Our Team</h2>
+        <ul>
+            <li>Safaa Ahmed Sobh &#124; 446000075 &mdash; Team Lead, Main Page, Historic, Camping areas,  &amp; Nature</li>
+            <li>Sama Abdulfattah Alamer  &#124; 446000690 &mdash; Main Page, &amp; Shopping</li>
+            <li>Layan Mohammed Aljehani &#124; 446012612 &mdash; Main Page, &amp; Cool Cities</li>
+            <li>Layan Mohammed Alshahrani &#124; 446006741 &mdash; Main Page, Beach Cities, &amp; Deserts</li>
+        </ul>
+    </main>
+
+    <footer>
+        Copyright &copy; 2026 Discover the Kingdom - Course Project
+        <div id="modified"></div>
+    </footer>
+
+</body>
+
+</html>

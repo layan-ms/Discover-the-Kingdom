@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Historic Places | Discover the Kingdom</title>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
+</head>
+
+<body class="brown" onload="showLastModified(); loadPlaces()">
+
+    <header>
+        <h1>Discover the Kingdom</h1>
+        <p>Walk through thousands of years of history</p>
+    </header>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="historic.html">Historic Places</a>
+        <a href="shopping.html">Shopping</a>
+        <a href="nature.html">Nature</a>
+        <a href="cities.html">Cool Cities</a>
+        <a href="beaches.html">Beaches</a>
+        <a href="camping.html">Camping</a>
+        <a href="deserts.html">Deserts</a>
+        <a href="trip.php">Trip Planner</a>
+    </nav>
+
+    <main>
+        <h2>Historic Places</h2>
+        <img class="floatright" src="images/cat-historic.jpg" alt="Historic Places">
+        <p>Saudi Arabia is the home of ancient civilizations, old trade routes and the first Saudi state. Many of its historic places are UNESCO World Heritage Sites, so you can still walk inside tombs, old mud-brick neighbourhoods and traditional markets.</p>
+
+        <h3>Things to do:</h3>
+        <ul>
+            <li>Walk through the old lanes of Al-Balad and look at the wooden balconies</li>
+            <li>Explore the sandstone tombs of Hegra</li>
+            <li>Visit the mud-brick palaces and towers of Diriyah</li>
+            <li>Take a walk in the palm groves of Al-Ahsa</li>
+        </ul>
+
+        <p><strong>Did you know?</strong> Hegra was a city of the Nabataeans, the same people who built Petra in Jordan.</p>
+
+        <h2 class="clear">Places to Visit</h2>
+
+        <div class="place">
+            <div class="photo-box">
+                <img id="photo1" src="images/places/diriyah-at-turaif-1.jpg" alt="Diriyah (At-Turaif)">
+                <button type="button" class="arrow left" onclick="changePhoto(1, 'diriyah-at-turaif', 3, -1)">&lt;</button>
+                <button type="button" class="arrow right" onclick="changePhoto(1, 'diriyah-at-turaif', 3, 1)">&gt;</button>
+                <span class="count" id="count1">1 / 3</span>
+            </div>
+            <h3>Diriyah (At-Turaif)</h3>
+            <p class="region">Riyadh</p>
+            <button type="button" onclick="toggleDetails('details1', this)">Show details</button>
+            <button type="button" onclick="savePlace('Diriyah (At-Turaif)')">Save</button>
+            <p class="details" id="details1">Mud-brick capital of the first Saudi state, a UNESCO site since 2010. It was the home of the Al Saud family before Riyadh became the capital.</p>
+        </div>
+
+        <div class="place">
+            <div class="photo-box">
+                <img id="photo2" src="images/places/hegra-madain-salih-alula-1.jpg" alt="Hegra (Madain Salih), AlUla">
+                <button type="button" class="arrow left" onclick="changePhoto(2, 'hegra-madain-salih-alula', 4, -1)">&lt;</button>
+                <button type="button" class="arrow right" onclick="changePhoto(2, 'hegra-madain-salih-alula', 4, 1)">&gt;</button>
+                <span class="count" id="count2">1 / 4</span>
+            </div>
+            <h3>Hegra (Madain Salih), AlUla</h3>
+            <p class="region">Madinah region</p>
+            <button type="button" onclick="toggleDetails('details2', this)">Show details</button>
+            <button type="button" onclick="savePlace('Hegra (Madain Salih), AlUla')">Save</button>
+            <p class="details" id="details2">Tombs carved into sandstone by the Nabataeans, the first Saudi UNESCO site (2008). It has over 100 tombs, and Qasr al-Farid is a famous tomb that stands alone.</p>
+        </div>
+
+        <div class="place">
+            <div class="photo-box">
+                <img id="photo3" src="images/places/al-balad-historic-jeddah-1.jpg" alt="Al-Balad, Historic Jeddah">
+                <button type="button" class="arrow left" onclick="changePhoto(3, 'al-balad-historic-jeddah', 4, -1)">&lt;</button>
+                <button type="button" class="arrow right" onclick="changePhoto(3, 'al-balad-historic-jeddah', 4, 1)">&gt;</button>
+                <span class="count" id="count3">1 / 4</span>
+            </div>
+            <h3>Al-Balad, Historic Jeddah</h3>
+            <p class="region">Makkah region</p>
+            <button type="button" onclick="toggleDetails('details3', this)">Show details</button>
+            <button type="button" onclick="savePlace('Al-Balad, Historic Jeddah')">Save</button>
+            <p class="details" id="details3">Coral-stone houses with wooden balconies (roshan), a UNESCO site since 2014. It was the old gateway for pilgrims arriving by sea to Makkah.</p>
+        </div>
+
+        <div class="place">
+            <div class="photo-box">
+                <img id="photo4" src="images/places/al-ahsa-oasis-1.jpg" alt="Al-Ahsa Oasis">
+                <button type="button" class="arrow left" onclick="changePhoto(4, 'al-ahsa-oasis', 5, -1)">&lt;</button>
+                <button type="button" class="arrow right" onclick="changePhoto(4, 'al-ahsa-oasis', 5, 1)">&gt;</button>
+                <span class="count" id="count4">1 / 5</span>
+            </div>
+            <h3>Al-Ahsa Oasis</h3>
+            <p class="region">Eastern Province</p>
+            <button type="button" onclick="toggleDetails('details4', this)">Show details</button>
+            <button type="button" onclick="savePlace('Al-Ahsa Oasis')">Save</button>
+            <p class="details" id="details4">A huge oasis of palm groves and springs, a UNESCO site since 2018. It is one of the largest oases in the world, with millions of date palms.</p>
+        </div>
+
+        <div class="place">
+            <div class="photo-box">
+                <img id="photo5" src="images/places/rock-art-of-hail-1.jpg" alt="Rock Art of Hail">
+                <button type="button" class="arrow left" onclick="changePhoto(5, 'rock-art-of-hail', 3, -1)">&lt;</button>
+                <button type="button" class="arrow right" onclick="changePhoto(5, 'rock-art-of-hail', 3, 1)">&gt;</button>
+                <span class="count" id="count5">1 / 3</span>
+            </div>
+            <h3>Rock Art of Hail</h3>
+            <p class="region">Hail</p>
+            <button type="button" onclick="toggleDetails('details5', this)">Show details</button>
+            <button type="button" onclick="savePlace('Rock Art of Hail')">Save</button>
+            <p class="details" id="details5">Ancient carvings at Jubbah and Shuwaymis, a UNESCO site since 2015. Some of the carvings are thousands of years old.</p>
+        </div>
+
+        <h2>My Trip List</h2>
+        <div id="trip-box">
+            <strong id="trip-count">Saved places: 0</strong>
+            <ul id="trip-list">
+                <li>Nothing saved yet.</li>
+            </ul>
+            <button type="button" onclick="clearPlaces()">Clear list</button>
+        </div>
+
+        <h2>Our Team</h2>
+        <ul>
+            <li>Safaa Ahmed Sobh &#124; 446000075 &mdash; Team Lead, Main Page, Historic, Camping areas,  &amp; Nature</li>
+            <li>Sama Abdulfattah Alamer  &#124; 446000690 &mdash; Main Page, &amp; Shopping</li>
+            <li>Layan Mohammed Aljehani &#124; 446012612 &mdash; Main Page, &amp; Cool Cities</li>
+            <li>Layan Mohammed Alshahrani &#124; 446006741 &mdash; Main Page, Beach Cities, &amp; Deserts</li>
+        </ul>
+    </main>
+
+    <footer>
+        Copyright &copy; 2026 Discover the Kingdom - Course Project
+        <div id="modified"></div>
+    </footer>
+
+</body>
+
+</html>

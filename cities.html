@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Cool Cities | Discover the Kingdom</title>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
+</head>
+
+<body class="teal" onload="showLastModified(); loadPlaces()">
+
+    <header>
+        <h1>Discover the Kingdom</h1>
+        <p>Escape the summer heat in the mountains</p>
+    </header>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="historic.html">Historic Places</a>
+        <a href="shopping.html">Shopping</a>
+        <a href="nature.html">Nature</a>
+        <a href="cities.html">Cool Cities</a>
+        <a href="beaches.html">Beaches</a>
+        <a href="camping.html">Camping</a>
+        <a href="deserts.html">Deserts</a>
+        <a href="trip.php">Trip Planner</a>
+    </nav>
+
+    <main>
+        <h2>Cool Cities</h2>
+        <img class="floatright" src="images/cat-cities.jpg" alt="Cool Cities">
+        <p>When most of the Kingdom is hot in summer, the mountain cities stay fresh and cool. They are popular for family holidays, with green views, cable cars and local food.</p>
+
+        <h3>Best things to try:</h3>
+        <ul>
+            <li>Take a cable car above the mountains</li>
+            <li>Try local mountain food and Asir honey</li>
+            <li>Visit a rose farm in Taif in spring</li>
+            <li>Walk in the fresh air in the evening</li>
+        </ul>
+
+        <p><strong>Best time to visit:</strong> Summer, from June to August, because these cities are much cooler than the rest of the country.</p>
+
+        <h2 class="clear">Places to Visit</h2>
+
+        <div class="place">
+            <div class="photo-box">
+                <img id="photo1" src="images/places/abha-1.jpg" alt="Abha">
+                <button type="button" class="arrow left" onclick="changePhoto(1, 'abha', 5, -1)">&lt;</button>
+                <button type="button" class="arrow right" onclick="changePhoto(1, 'abha', 5, 1)">&gt;</button>
+                <span class="count" id="count1">1 / 5</span>
+            </div>
+            <h3>Abha</h3>
+            <p class="region">Asir</p>
+            <button type="button" onclick="toggleDetails('details1', this)">Show details</button>
+            <button type="button" onclick="savePlace('Abha')">Save</button>
+            <p class="details" id="details1">Over 2,000 metres high, with misty mountains and green views. It is the main city of the Asir region and the cool weather makes it popular in summer.</p>
+        </div>
+
+        <div class="place">
+            <div class="photo-box">
+                <img id="photo2" src="images/places/taif-1.jpg" alt="Taif">
+                <button type="button" class="arrow left" onclick="changePhoto(2, 'taif', 4, -1)">&lt;</button>
+                <button type="button" class="arrow right" onclick="changePhoto(2, 'taif', 4, 1)">&gt;</button>
+                <span class="count" id="count2">1 / 4</span>
+            </div>
+            <h3>Taif</h3>
+            <p class="region">Makkah region</p>
+            <button type="button" onclick="toggleDetails('details2', this)">Show details</button>
+            <button type="button" onclick="savePlace('Taif')">Save</button>
+            <p class="details" id="details2">A traditional summer escape, famous for its roses and mountain air. Its rose fields are used to make rose water and perfume.</p>
+        </div>
+
+        <div class="place">
+            <div class="photo-box">
+                <img id="photo3" src="images/places/al-baha-1.jpg" alt="Al-Baha">
+                <button type="button" class="arrow left" onclick="changePhoto(3, 'al-baha', 6, -1)">&lt;</button>
+                <button type="button" class="arrow right" onclick="changePhoto(3, 'al-baha', 6, 1)">&gt;</button>
+                <span class="count" id="count3">1 / 6</span>
+            </div>
+            <h3>Al-Baha</h3>
+            <p class="region">Al-Baha</p>
+            <button type="button" onclick="toggleDetails('details3', this)">Show details</button>
+            <button type="button" onclick="savePlace('Al-Baha')">Save</button>
+            <p class="details" id="details3">Forests, mountain villages and the Dhee Ain village. It is a green region with many mountain villages.</p>
+        </div>
+
+        <div class="place">
+            <div class="photo-box">
+                <img id="photo4" src="images/places/al-namas-1.jpg" alt="Al-Namas">
+                <button type="button" class="arrow left" onclick="changePhoto(4, 'al-namas', 5, -1)">&lt;</button>
+                <button type="button" class="arrow right" onclick="changePhoto(4, 'al-namas', 5, 1)">&gt;</button>
+                <span class="count" id="count4">1 / 5</span>
+            </div>
+            <h3>Al-Namas</h3>
+            <p class="region">Asir</p>
+            <button type="button" onclick="toggleDetails('details4', this)">Show details</button>
+            <button type="button" onclick="savePlace('Al-Namas')">Save</button>
+            <p class="details" id="details4">A small town with a mild climate and green mountains. It sits in the green Asir mountains, so it is a quiet place to relax.</p>
+        </div>
+
+        <h2>My Trip List</h2>
+        <div id="trip-box">
+            <strong id="trip-count">Saved places: 0</strong>
+            <ul id="trip-list">
+                <li>Nothing saved yet.</li>
+            </ul>
+            <button type="button" onclick="clearPlaces()">Clear list</button>
+        </div>
+
+        <h2>Our Team</h2>
+        <ul>
+            <li>Safaa Ahmed Sobh &#124; 446000075 &mdash; Team Lead, Main Page, Historic, Camping areas,  &amp; Nature</li>
+            <li>Sama Abdulfattah Alamer  &#124; 446000690 &mdash; Main Page, &amp; Shopping</li>
+            <li>Layan Mohammed Aljehani &#124; 446012612 &mdash; Main Page, &amp; Cool Cities</li>
+            <li>Layan Mohammed Alshahrani &#124; 446006741 &mdash; Main Page, Beach Cities, &amp; Deserts</li>
+        </ul>
+    </main>
+
+    <footer>
+        Copyright &copy; 2026 Discover the Kingdom - Course Project
+        <div id="modified"></div>
+    </footer>
+
+</body>
+
+</html>

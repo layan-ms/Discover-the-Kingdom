@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Home | Discover the Kingdom</title>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
+</head>
+
+<!changing banner photo on load javascript>
+<body class="teal" onload="showLastModified(); startBanner()">
+
+    <header>
+        <h1>Discover the Kingdom</h1>
+        <p>A guide to the best places in Saudi Arabia</p>
+    </header>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="historic.html">Historic Places</a>
+        <a href="shopping.html">Shopping</a>
+        <a href="nature.html">Nature</a>
+        <a href="cities.html">Cool Cities</a>
+        <a href="beaches.html">Beaches</a>
+        <a href="camping.html">Camping</a>
+        <a href="deserts.html">Deserts</a>
+        <a href="trip.php">Trip Planner</a>
+    </nav>
+
+    <main>
+        <h2>Welcome</h2>
+        <!changing banner photo>
+        <img class="floatright" id="banner" src="images/cat-historic.jpg" alt="Saudi Arabia">
+        <p>
+            Saudi Arabia is a country of golden deserts, green mountains, blue seas and thousands of years of
+            history. This website is a small guide to the places we think everyone should visit.
+        </p>
+
+        <label for="visitor-name">What is your name?</label>
+        <input type="text" id="visitor-name">
+        <button type="button" onclick="greetUser()">Say hello</button>
+        <p class="message" id="greeting"></p>
+
+        <h3>On this website you will find:</h3>
+        <ul>
+            <li>Historic places and UNESCO sites</li>
+            <li>Shopping, from old souqs to modern malls</li>
+            <li>Nature, cool cities and beaches</li>
+            <li>Camping areas and deserts</li>
+        </ul>
+        
+        <h2>When Should You Go?</h2>
+        <label for="season">Choose a season:</label>
+        <select id="season">
+            <option value="">-- select --</option>
+            <option value="winter">Winter</option>
+            <option value="spring">Spring</option>
+            <option value="summer">Summer</option>
+            <option value="autumn">Autumn</option>
+        </select>
+        <button type="button" onclick="showSeason()">Get advice</button>
+        <p class="message" id="season-tip"></p>
+
+        <h2 class="clear">Choose a Category</h2>
+        <div class="category" onmouseover="showInfo('historic')" onmouseout="hideInfo()">
+            <a href="historic.html"><img src="images/cat-historic.jpg" alt="Historic Places"></a>
+            <a class="name" href="historic.html">Historic Places</a>
+        </div>
+        <div class="category" onmouseover="showInfo('shopping')" onmouseout="hideInfo()">
+            <a href="shopping.html"><img src="images/cat-shopping.jpg" alt="Shopping"></a>
+            <a class="name" href="shopping.html">Shopping</a>
+        </div>
+        <div class="category" onmouseover="showInfo('nature')" onmouseout="hideInfo()">
+            <a href="nature.html"><img src="images/cat-nature.jpg" alt="Nature"></a>
+            <a class="name" href="nature.html">Nature</a>
+        </div>
+        <div class="category" onmouseover="showInfo('cities')" onmouseout="hideInfo()">
+            <a href="cities.html"><img src="images/cat-cities.jpg" alt="Cool Cities"></a>
+            <a class="name" href="cities.html">Cool Cities</a>
+        </div>
+        <div class="category" onmouseover="showInfo('beaches')" onmouseout="hideInfo()">
+            <a href="beaches.html"><img src="images/cat-beaches.jpg" alt="Beaches"></a>
+            <a class="name" href="beaches.html">Beaches</a>
+        </div>
+        <div class="category" onmouseover="showInfo('camping')" onmouseout="hideInfo()">
+            <a href="camping.html"><img src="images/cat-camping.jpg" alt="Camping"></a>
+            <a class="name" href="camping.html">Camping</a>
+        </div>
+        <div class="category" onmouseover="showInfo('deserts')" onmouseout="hideInfo()">
+            <a href="deserts.html"><img src="images/cat-deserts.jpg" alt="Deserts"></a>
+            <a class="name" href="deserts.html">Deserts</a>
+        </div>
+        <div class="clear"></div>
+        <p class="message" id="category-info">Move your mouse over a category.</p>
+
+        <h2>What Is Your Trip Style?</h2>
+        <form action="" method="post" onsubmit="return false">
+            <fieldset>
+                <legend>Answer three questions</legend>
+            <p><strong>1. Pick a weekend plan:</strong><br>
+            <input type="radio" name="q1" value="history"> Walk in an old city<br>
+            <input type="radio" name="q1" value="nature"> Hike in the mountains<br>
+            <input type="radio" name="q1" value="beach"> Relax by the sea<br>
+            <input type="radio" name="q1" value="desert"> Sleep in the desert<br>
+            </p>
+            <p><strong>2. What weather do you like?</strong><br>
+            <input type="radio" name="q2" value="nature"> Cool and misty<br>
+            <input type="radio" name="q2" value="beach"> Hot and sunny<br>
+            <input type="radio" name="q2" value="desert"> Warm and dry<br>
+            <input type="radio" name="q2" value="history"> Mild<br>
+            </p>
+            <p><strong>3. What would you love to see?</strong><br>
+            <input type="radio" name="q3" value="history"> Ancient buildings<br>
+            <input type="radio" name="q3" value="beach"> Fish and coral<br>
+            <input type="radio" name="q3" value="desert"> A sky full of stars<br>
+            <input type="radio" name="q3" value="nature"> A view from a high cliff<br>
+            </p>
+                <button type="button" onclick="findStyle()">Show my trip style</button>
+                <p class="message" id="quiz-result"></p>
+            </fieldset>
+        </form>
+
+        <h2>Pick a Random Place</h2>
+        <button type="button" onclick="randomPlace()">Surprise me</button>
+        <p class="message" id="random-result"></p>
+
+        <h2>Where Am I?</h2>
+        <button type="button" onclick="getLocation()">Find my location</button>
+        <p class="message" id="location-info"></p>
+
+        <h2>Tell Us What You Think</h2>
+        <form action="" method="post" onsubmit="return checkForm()">
+            <fieldset>
+                <legend>Enter your information</legend>
+
+                <label for="name">Name:</label>
+                <input type="text" name="name" id="name"><br><br>
+
+                <label for="email">E-mail:</label>
+                <input type="email" name="email" id="email"><br><br>
+
+                Favourite kind of trip:
+                <input type="radio" name="trip" value="history"> history
+                <input type="radio" name="trip" value="beach"> beach
+                <input type="radio" name="trip" value="desert"> desert<br><br>
+
+                <label for="rating">Rate this website:</label>
+                1 <input type="range" name="rating" id="rating" min="1" max="5" value="3"> 5<br><br>
+
+                <input type="submit" value="Send">
+                <p class="message" id="form-message"></p>
+            </fieldset>
+        </form>
+
+        <h2>Our Team</h2>
+        <ul>
+            <li>Safaa Ahmed Sobh &#124; 446000075 &mdash; Team Lead, Main Page, Historic, Camping areas,  &amp; Nature</li>
+            <li>Sama Abdulfattah Alamer  &#124; 446000690 &mdash; Main Page, &amp; Shopping</li>
+            <li>Layan Mohammed Aljehani &#124; 446012612 &mdash; Main Page, &amp; Cool Cities</li>
+            <li>Layan Mohammed Alshahrani &#124; 446006741 &mdash; Main Page, Beach Cities, &amp; Deserts</li>
+        </ul>
+    </main>
+
+    <footer>
+        Copyright &copy; 2026 Discover the Kingdom - Course Project
+        <div id="modified"></div>
+    </footer>
+
+</body>
+
+</html>

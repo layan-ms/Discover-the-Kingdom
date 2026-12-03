@@ -1,0 +1,334 @@
+/*--------------------------------------------------------------
+  Colors from the palette:
+  teal pages  : #27555A (dark) and #82AE9E (light)
+  brown pages : #834530 (dark) and #FCD574 (light)
+--------------------------------------------------------------*/
+
+/* Global styles */
+body {
+	background-color: #ffffff;
+	font-family: Verdana, Arial, sans-serif;
+	margin: 0;
+	padding: 0;
+}
+
+/* Header banner */
+header {
+	color: #ffffff;
+	text-align: center;
+	padding: 15px;
+}
+
+header h1 {
+	margin: 0;
+	font-size: 2.2em;
+	font-family: Georgia, "Times New Roman", serif;
+}
+
+header p {
+	margin: 5px 0 0 0;
+	font-style: italic;
+}
+
+/* Navigation bar */
+nav {
+	text-align: center;
+	padding: 10px;
+	font-weight: bold;
+}
+
+nav a {
+	color: #222222;
+	text-decoration: none;
+	padding: 5px 12px;
+}
+
+nav a:hover {
+	color: #ffffff;
+}
+
+/* Main content */
+main {
+	width: 80%;
+	margin-left: auto;
+	margin-right: auto;
+	padding-bottom: 30px;
+	overflow: auto;
+}
+
+h2 {
+	font-family: Georgia, "Times New Roman", serif;
+	margin-top: 30px;
+	border-bottom: 2px solid;
+}
+
+h3 {
+	margin-bottom: 5px;
+}
+
+p,
+li {
+	line-height: 1.5;
+	font-size: 0.95em;
+}
+
+/* Pictures that float next to the text */
+.floatright {
+	float: right;
+	width: 400px;
+	margin-left: 20px;
+	margin-bottom: 10px;
+}
+
+/* One place (photo on the left, text on the right) */
+.place {
+	border: 1px solid #999999;
+	padding: 10px;
+	margin-bottom: 15px;
+	overflow: auto;
+}
+
+/* Photo with the < > arrows on top of it */
+.photo-box {
+	float: left;
+	position: relative;
+	width: 300px;
+	height: 200px;
+	margin-right: 15px;
+}
+
+.photo-box img {
+	width: 300px;
+	height: 200px;
+	object-fit: cover;
+}
+
+.arrow {
+	position: absolute;
+	top: 80px;
+	opacity: 0;
+	transition: opacity 0.2s ease;
+	pointer-events: none;
+}
+
+.photo-box:hover .arrow,
+.photo-box:focus-within .arrow {
+	opacity: 1;
+	pointer-events: auto;
+}
+
+.arrow.left {
+	left: 0;
+}
+
+.arrow.right {
+	right: 0;
+}
+
+.count {
+	position: absolute;
+	bottom: 6px;
+	right: 6px;
+	padding: 2px 8px;
+	font-size: 0.8em;
+	color: #ffffff;
+	background-color: rgba(0, 0, 0, 0.6);
+}
+
+.place h3 {
+	margin-top: 0;
+}
+
+.region {
+	font-style: italic;
+	margin: 0 0 8px 0;
+}
+
+.details {
+	display: none;
+	font-weight: bold;
+}
+
+.small {
+	font-size: 0.85em;
+}
+
+/* Home page category pictures */
+.category {
+	float: left;
+	width: 21%;
+	margin: 1.5%;
+	padding: 0;
+	text-align: center;
+	border: 2px solid;
+	box-sizing: border-box;
+}
+
+.category img {
+	width: 100%;
+	display: block;
+}
+
+.category a {
+	text-decoration: none;
+}
+
+/* the name fills the bottom of the box from end to end */
+.category a.name {
+	display: block;
+	padding: 8px 0;
+	color: #ffffff;
+}
+
+.clear {
+	clear: both;
+}
+
+/* Buttons and form controls */
+button,
+input[type="submit"] {
+	color: #ffffff;
+	border: none;
+	padding: 6px 12px;
+	margin-right: 5px;
+	cursor: pointer;
+}
+
+button:hover,
+input[type="submit"]:hover {
+	color: #222222;
+}
+
+fieldset {
+	width: 70%;
+	margin-bottom: 15px;
+	padding: 10px 20px;
+}
+
+.message {
+	font-weight: bold;
+}
+
+/* Trip list box */
+#trip-box {
+	border: 1px dashed #666666;
+	padding: 10px 20px;
+	width: 70%;
+}
+
+/* Footer */
+footer {
+	clear: both;
+	color: #ffffff;
+	text-align: center;
+	font-size: 0.8em;
+	font-style: italic;
+	padding: 12px;
+}
+
+/*--------------------------------------------------------------
+  Teal pages: Home, Nature, Cool Cities, Beaches
+--------------------------------------------------------------*/
+body.teal header,
+body.teal footer {
+	background-color: #27555A;
+}
+
+body.teal nav {
+	background-color: #82AE9E;
+}
+
+body.teal nav a:hover {
+	background-color: #27555A;
+}
+
+body.teal h2,
+body.teal h3 {
+	color: #27555A;
+}
+
+body.teal button,
+body.teal input[type="submit"] {
+	background-color: #27555A;
+}
+
+body.teal button:hover,
+body.teal input[type="submit"]:hover {
+	background-color: #82AE9E;
+}
+
+/*--------------------------------------------------------------
+  Brown pages: Historic, Shopping, Camping, Deserts
+--------------------------------------------------------------*/
+body.brown header,
+body.brown footer {
+	background-color: #834530;
+}
+
+body.brown nav {
+	background-color: #FCD574;
+}
+
+body.brown nav a:hover {
+	background-color: #834530;
+}
+
+body.brown h2,
+body.brown h3 {
+	color: #834530;
+}
+
+body.brown button,
+body.brown input[type="submit"] {
+	background-color: #834530;
+}
+
+body.brown button:hover,
+body.brown input[type="submit"]:hover {
+	background-color: #FCD574;
+}
+
+/* Arrow buttons (written last so they win over the button colors above) */
+body.teal button.arrow,
+body.brown button.arrow {
+	background-color: rgba(0, 0, 0, 0.55);
+	color: #ffffff;
+	margin: 0;
+	padding: 6px 10px;
+	font-size: 1.1em;
+	font-weight: bold;
+}
+
+body.teal button.arrow:hover,
+body.brown button.arrow:hover {
+	background-color: rgba(0, 0, 0, 0.85);
+	color: #ffffff;
+}
+
+/* Category boxes get the page color */
+body.teal .category {
+	background-color: #27555A;
+	border-color: #27555A;
+}
+
+body.brown .category {
+	background-color: #834530;
+	border-color: #834530;
+}
+
+/* Category boxes change color when the mouse is over them */
+body.teal .category:hover {
+	background-color: #82AE9E;
+}
+
+body.brown .category:hover {
+	background-color: #FCD574;
+}
+
+body.teal .category:hover a.name {
+	color: #000000;
+}
+
+body.brown .category:hover a.name {
+	color: #000000;
+}
